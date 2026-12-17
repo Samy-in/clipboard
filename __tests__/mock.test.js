@@ -17,3 +17,28 @@ describe("mockClipboard", () => {
 		expect(result).toBe(expected);
 	});
 });
+
+describe("mockClipboard API coverage", () => {
+	const Clipboard = require("../dist/index.js");
+
+	it("mocks getStrings", async () => {
+		expect(await Clipboard.getStrings()).toEqual(["mockString"]);
+	});
+
+	it("mocks setStrings", () => {
+		expect(() => Clipboard.setStrings(["a", "b"])).not.toThrow();
+	});
+
+	it("mocks getImage", async () => {
+		expect(typeof Clipboard.getImage).toBe("function");
+		await Clipboard.getImage();
+	});
+
+	it("mocks hasNumber", async () => {
+		expect(await Clipboard.hasNumber()).toBe(true);
+	});
+
+	it("mocks hasWebURL", async () => {
+		expect(await Clipboard.hasWebURL()).toBe(true);
+	});
+});
